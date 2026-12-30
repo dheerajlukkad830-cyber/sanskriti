@@ -1,77 +1,76 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090604"><title>For Sanskriti ♡</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080604">
+<title>For Sanskriti ♡</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090604;color:#f3d7a4}
-body{font-family:Georgia,'Times New Roman',serif}
-.scene{position:relative;width:100%;height:100dvh;min-height:520px;overflow:hidden;background:radial-gradient(ellipse at 50% 43%,#2a1a10 0%,#120b07 52%,#060403 100%)}
-#art{position:absolute;inset:0;width:100%;height:100%;z-index:1}
-.top{position:absolute;z-index:3;top:8%;left:0;width:100%;padding:0 20px;text-align:center;font-style:italic;font-size:clamp(17px,4.5vw,25px);color:#d8c0a0;letter-spacing:.025em;opacity:0;animation:show 2.7s 0s both}
-.big{position:absolute;z-index:3;top:21%;left:0;width:100%;text-align:center;font-weight:bold;font-size:clamp(35px,10vw,58px);color:#fff0c9;text-shadow:0 0 8px #f6d49a,0 0 24px #bd7b35,0 0 45px #9d5c25;opacity:0;animation:glow 3s 1.7s both}
-.caption{position:absolute;z-index:3;bottom:8%;width:100%;padding:0 18px;text-align:center;font:12px/1.6 Arial,sans-serif;letter-spacing:.09em;color:#e2c9a5;opacity:0;animation:show 2s 4.2s both}
-.signature{position:absolute;z-index:3;bottom:3%;width:100%;text-align:center;font:10px Arial,sans-serif;letter-spacing:.35em;color:#aa8a65;opacity:0;transition:opacity 1.4s}
-#status{position:absolute;z-index:4;top:50%;width:100%;text-align:center;color:#e8c99a;font:13px Arial,sans-serif;letter-spacing:.12em}
-@keyframes show{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
-@keyframes glow{0%{opacity:0;transform:scale(.82);filter:blur(8px)}35%,85%{opacity:1;transform:scale(1);filter:blur(0)}100%{opacity:0;transform:scale(1.08)}}
-@media(max-height:650px){.top{top:4%}.big{top:15%}.caption{bottom:5%}}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080604}
+body{font-family:Georgia,serif}
+.scene{position:relative;width:100%;height:100dvh;min-height:500px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#24170f 0%,#100a06 58%,#050403 100%)}
+#portrait{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:min(72vh,680px);width:auto;max-width:92vw;object-fit:contain;opacity:0;filter:grayscale(1) brightness(.78) contrast(1.12);transition:opacity 2.2s ease;z-index:1}
+#art{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+#status{position:absolute;z-index:4;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#d9b98c;font:12px Arial,sans-serif;letter-spacing:.18em}
+#signature{position:absolute;z-index:5;bottom:6%;left:0;right:0;text-align:center;color:#e6c99f;font:11px Arial,sans-serif;letter-spacing:.48em;text-shadow:0 0 14px #b77a39;opacity:0;transition:opacity 2s}
 </style>
 </head>
 <body>
 <main class="scene">
+<img id="portrait" src="assets/sanskriti-photo.jpg" alt="Sanskriti portrait">
 <canvas id="art"></canvas>
-<div class="top">before 2026 ends,<br>he sent me this</div>
-<div class="big">I LOVE YOU</div>
-<div id="status">a little love, in every language…</div>
-<div class="caption">he wrote “I love you” in 60 languages<br>and it turned into me</div>
-<div class="signature" id="signature">S A N S K R I T I</div>
+<div id="status">I LOVE YOU · IN EVERY LANGUAGE</div>
+<div id="signature">S A N S K R I T I</div>
 </main>
 <script>
-(()=> {
+(()=>{
 const phrases=[
-'I love you','मैं तुमसे प्यार करता हूँ','Te amo','Je t’aime','Ti amo','Ich liebe dich','Eu te amo','Ik hou van jou','Σ’ αγαπώ','Я тебя люблю',
-'Seni seviyorum','أحبك','دوستت دارم','माझं तुझ्यावर प्रेम आहे','আমি তোমাকে ভালোবাসি','ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ','હું તને પ્રેમ કરું છું','நான் உன்னை காதலிக்கிறேன்','నేను నిన్ను ప్రేమిస్తున్నాను','ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ',
-'ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു','میں تم سے محبت کرتا ہوں','म तिमीलाई माया गर्छु','愛してる','사랑해','我爱你','ฉันรักคุณ','Anh yêu em','Aku cinta kamu','Mahal kita',
-'Nakupenda','Tá grá agam duit','Jag älskar dig','Jeg elsker deg','Jeg elsker dig','Rakastan sinua','Te iubesc','Miluji tě','Szeretlek','Волим те',
-'Kocham cię','Aš tave myliu','Të dua','Ես քեզ սիրում եմ','მიყვარხარ','Ek het jou lief','Ngiyakuthanda','Ninakupenda','Aloha wau iā ʻoe','Mi amas vin',
-'Volim te','Obicham te','Te quiero','愛してるよ','我喜欢你','Saya cinta padamu','Mahal na mahal kita','ผมรักคุณ','Anh thương em','I love you'
+'I LOVE YOU','TE AMO','JE T’AIME','TI AMO','ICH LIEBE DICH','EU TE AMO','IK HOU VAN JOU','Σ’ ΑΓΑΠΩ','Я ТЕБЯ ЛЮБЛЮ',
+'मैं तुमसे प्यार करता हूँ','मुझे तुमसे प्यार है','আমি তোমাকে ভালোবাসি','હું તને પ્રેમ કરું છું','ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ','நான் உன்னை காதலிக்கிறேன்',
+'నేను నిన్ను ప్రేమిస్తున్నాను','ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ','ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു','میں تم سے محبت کرتا ہوں','دوستت دارم',
+'SENI SEVIYORUM','أحبك','愛してる','사랑해','我爱你','ฉันรักคุณ','ANH YÊU EM','AKU CINTA KAMU','MAHAL KITA',
+'NAKUPENDA','JAG ÄLSKAR DIG','RAKASTAN SINUA','TE QUIERO','TE QUIERO MUCHO','KOCHAM CIĘ','MILUJI TĚ','SZERETLEK',
+'VOLIM TE','TË DUA','M’AMOUR','AŠ TAVE MYLIU','მიყვარხარ','NGIYAKUTHANDA','MI AMAS VIN','I LOVE YOU'
 ];
-const canvas=document.getElementById('art'),ctx=canvas.getContext('2d'),status=document.getElementById('status'),signature=document.getElementById('signature');
-const photo=new Image();photo.crossOrigin='anonymous';photo.src='assets/sanskriti-photo.jpg';
-let W=0,H=0,dpr=1,tiles=[],start=0,raf=0,ready=false;
-function size(){dpr=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);}
+const img=document.getElementById('portrait'),canvas=document.getElementById('art'),ctx=canvas.getContext('2d'),status=document.getElementById('status'),sig=document.getElementById('signature');
+let W=0,H=0,dpr=1,items=[],start=0,raf=0;
+function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
 function build(){
- size();const portraitW=Math.min(W*.88,430),portraitH=Math.min(H*.66,650),ratio=photo.width/photo.height;
- let dw=portraitW,dh=dw/ratio;if(dh>portraitH){dh=portraitH;dw=dh*ratio}
- const ox=(W-dw)/2,oy=(H-dh)/2+8;
- const sample=document.createElement('canvas');sample.width=280;sample.height=420;
- const s=sample.getContext('2d',{willReadFrequently:true});s.fillStyle='#fff';s.fillRect(0,0,280,420);
- const scale=Math.max(280/photo.width,420/photo.height),sw=photo.width*scale,sh=photo.height*scale;
- s.drawImage(photo,(280-sw)/2,(420-sh)/2,sw,sh);
- const data=s.getImageData(0,0,280,420).data;tiles=[];
- const stepX=27,stepY=8;
- for(let y=2;y<418;y+=stepY)for(let x=1;x<279;x+=stepX){
-  let sum=0,count=0;
-  for(let yy=y;yy<Math.min(y+stepY,420);yy+=2)for(let xx=x;xx<Math.min(x+stepX,280);xx+=3){let k=(yy*280+xx)*4;sum+=(data[k]*.299+data[k+1]*.587+data[k+2]*.114)/255;count++}
-  const lum=sum/Math.max(1,count);
-  if(lum<.88){
-   const darkness=1-lum,idx=Math.floor(Math.random()*phrases.length);
-   tiles.push({x:ox+(x/280)*dw,y:oy+(y/420)*dh,word:phrases[idx],delay:Math.random()*2600,alpha:Math.min(.98,.25+darkness*1.15),font:Math.max(5.2,Math.min(7.2,dw/55))});
-  }
+ resize();
+ const sample=document.createElement('canvas');sample.width=240;sample.height=360;
+ const sc=sample.getContext('2d',{willReadFrequently:true});
+ const scale=Math.max(240/img.naturalWidth,360/img.naturalHeight),sw=img.naturalWidth*scale,sh=img.naturalHeight*scale;
+ sc.fillStyle='#fff';sc.fillRect(0,0,240,360);sc.drawImage(img,(240-sw)/2,(360-sh)/2,sw,sh);
+ const pixels=sc.getImageData(0,0,240,360).data;
+ const displayH=Math.min(H*.72,680),displayW=displayH*(img.naturalWidth/img.naturalHeight),dw=Math.min(displayW,W*.92),dh=dw/(img.naturalWidth/img.naturalHeight),ox=(W-dw)/2,oy=(H-dh)/2;
+ items=[];
+ for(let y=3;y<357;y+=7)for(let x=2;x<238;x+=7){
+   const k=(y*240+x)*4,lum=(pixels[k]*.299+pixels[k+1]*.587+pixels[k+2]*.114)/255;
+   if(lum<.93){
+     const dark=1-lum;
+     items.push({x:ox+x/240*dw,y:oy+y/360*dh,word:phrases[Math.floor(Math.random()*phrases.length)],delay:Math.random()*4200,a:Math.min(1,.38+dark*.9),size:Math.max(5,Math.min(8,W/48))});
+   }
  }
- start=performance.now();ready=true;status.style.display='none';cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);
+ items.sort((a,b)=>a.delay-b.delay);
+ start=performance.now();status.style.display='none';img.style.opacity='.24';sig.style.opacity='0';
+ cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);
 }
 function draw(now){
- const t=now-start;ctx.clearRect(0,0,W,H);ctx.textAlign='left';ctx.textBaseline='middle';
- for(const p of tiles){const a=Math.max(0,Math.min(1,(t-p.delay)/850));if(!a)continue;
-  ctx.globalAlpha=p.alpha*a;ctx.font=p.font+'px Georgia,serif';ctx.fillStyle='#f2d09b';ctx.shadowColor='#c78a4b';ctx.shadowBlur=2.5;ctx.fillText(p.word,p.x,p.y);
+ const t=now-start;ctx.clearRect(0,0,W,H);
+ ctx.textAlign='center';ctx.textBaseline='middle';
+ for(const p of items){
+   const progress=Math.max(0,Math.min(1,(t-p.delay)/900));if(!progress)continue;
+   ctx.globalAlpha=p.a*progress;ctx.font=p.size+'px Georgia,serif';ctx.fillStyle='#f2d5a7';ctx.shadowColor='#d49a58';ctx.shadowBlur=3;
+   ctx.fillText(p.word,p.x,p.y);
  }
  ctx.globalAlpha=1;ctx.shadowBlur=0;
- if(t<3900)raf=requestAnimationFrame(draw);else signature.style.opacity=1;
+ if(t<6000)raf=requestAnimationFrame(draw);else sig.style.opacity='1';
 }
-photo.onload=()=>{build();};photo.onerror=()=>{status.textContent='Could not load the portrait — check assets/sanskriti-photo.jpg';};
-window.addEventListener('resize',()=>{if(ready)build();});
+img.onload=()=>{build()};
+img.onerror=()=>{status.textContent='Photo did not load — check assets/sanskriti-photo.jpg'};
+window.addEventListener('resize',()=>{if(img.complete&&img.naturalWidth)build()});
+setTimeout(()=>{if(!img.complete||!img.naturalWidth)status.textContent='Loading portrait…'},1800);
 })();
 </script>
-</body></html>
+</body>
+</html>
