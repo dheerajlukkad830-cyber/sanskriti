@@ -1,76 +1,58 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080604">
-<title>For Sanskriti ♡</title>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080604"><title>For Sanskriti ♡</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080604}
-body{font-family:Georgia,serif}
-.scene{position:relative;width:100%;height:100dvh;min-height:500px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#24170f 0%,#100a06 58%,#050403 100%)}
-#portrait{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:min(72vh,680px);width:auto;max-width:92vw;object-fit:contain;opacity:0;filter:grayscale(1) brightness(.78) contrast(1.12);transition:opacity 2.2s ease;z-index:1}
-#art{position:absolute;inset:0;width:100%;height:100%;z-index:2}
-#status{position:absolute;z-index:4;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#d9b98c;font:12px Arial,sans-serif;letter-spacing:.18em}
-#signature{position:absolute;z-index:5;bottom:6%;left:0;right:0;text-align:center;color:#e6c99f;font:11px Arial,sans-serif;letter-spacing:.48em;text-shadow:0 0 14px #b77a39;opacity:0;transition:opacity 2s}
-</style>
-</head>
-<body>
-<main class="scene">
-<img id="portrait" src="assets/sanskriti-photo.jpg" alt="Sanskriti portrait">
+.scene{position:relative;width:100%;height:100vh;height:100dvh;min-height:500px;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,#28190f 0%,#120b07 57%,#050403 100%)}
+#portrait{position:absolute;z-index:1;left:50%;top:48%;transform:translate(-50%,-50%);height:min(72vh,680px);width:auto;max-width:94vw;object-fit:contain;opacity:.18;filter:grayscale(1) contrast(1.12);display:block}
+#art{position:absolute;z-index:2;inset:0;width:100%;height:100%}
+#top{position:absolute;z-index:4;top:5.5%;left:0;right:0;text-align:center;color:#e7cfaa;font:italic 25px Georgia,serif;line-height:1.18;text-shadow:0 0 18px #9b714a}
+#bottom{position:absolute;z-index:4;bottom:5.5%;left:0;right:0;text-align:center;color:#e8d0ad;font:12px Arial,sans-serif;letter-spacing:.18em;line-height:2}
+#bottom b{display:block;font-weight:400;letter-spacing:.55em;font-size:12px}
+#retry{position:absolute;z-index:6;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid #bda27e;border-radius:30px;background:#21160e;color:#f0d9b4;padding:12px 20px;font:13px Arial;display:none}
+</style></head>
+<body><main class="scene">
+<div id="top">before 2026 ends,<br>this is for you</div>
+<img id="portrait" src="assets/sanskriti-photo.jpg" alt="Sanskriti">
 <canvas id="art"></canvas>
-<div id="status">I LOVE YOU · IN EVERY LANGUAGE</div>
-<div id="signature">S A N S K R I T I</div>
+<div id="bottom">he wrote “I love you” in 60 languages<br>and it turned into me<b>S A N S K R I T I</b></div>
+<button id="retry" onclick="location.reload()">Tap to replay</button>
 </main>
 <script>
 (()=>{
-const phrases=[
-'I LOVE YOU','TE AMO','JE T’AIME','TI AMO','ICH LIEBE DICH','EU TE AMO','IK HOU VAN JOU','Σ’ ΑΓΑΠΩ','Я ТЕБЯ ЛЮБЛЮ',
-'मैं तुमसे प्यार करता हूँ','मुझे तुमसे प्यार है','আমি তোমাকে ভালোবাসি','હું તને પ્રેમ કરું છું','ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ','நான் உன்னை காதலிக்கிறேன்',
-'నేను నిన్ను ప్రేమిస్తున్నాను','ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ','ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു','میں تم سے محبت کرتا ہوں','دوستت دارم',
-'SENI SEVIYORUM','أحبك','愛してる','사랑해','我爱你','ฉันรักคุณ','ANH YÊU EM','AKU CINTA KAMU','MAHAL KITA',
-'NAKUPENDA','JAG ÄLSKAR DIG','RAKASTAN SINUA','TE QUIERO','TE QUIERO MUCHO','KOCHAM CIĘ','MILUJI TĚ','SZERETLEK',
-'VOLIM TE','TË DUA','M’AMOUR','AŠ TAVE MYLIU','მიყვარხარ','NGIYAKUTHANDA','MI AMAS VIN','I LOVE YOU'
-];
-const img=document.getElementById('portrait'),canvas=document.getElementById('art'),ctx=canvas.getContext('2d'),status=document.getElementById('status'),sig=document.getElementById('signature');
-let W=0,H=0,dpr=1,items=[],start=0,raf=0;
-function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
+const img=document.getElementById('portrait'),c=document.getElementById('art'),ctx=c.getContext('2d'),retry=document.getElementById('retry');
+const words=['I LOVE YOU','TE AMO','JE T’AIME','TI AMO','ICH LIEBE DICH','EU TE AMO','IK HOU VAN JOU','Σ’ ΑΓΑΠΩ','Я ТЕБЯ ЛЮБЛЮ','मैं तुमसे प्यार करता हूँ','আমি তোমাকে ভালোবাসি','હું તને પ્રેમ કરું છું','நான் உன்னை காதலிக்கிறேன்','నేను నిన్ను ప్రేమిస్తున్నాను','ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ','أحبك','愛してる','사랑해','我爱你','SENI SEVIYORUM','NAKUPENDA','MAHAL KITA','KOCHAM CIĘ','TE QUIERO','JAG ÄLSKAR DIG','RAKASTAN SINUA','VOLIM TE','M’AMOUR','ANH YÊU EM','MILUJI TĚ'];
+let W=0,H=0,dpr=1,particles=[],start=0,raf=0;
+function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;c.style.width=W+'px';c.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}
 function build(){
- resize();
- const sample=document.createElement('canvas');sample.width=240;sample.height=360;
- const sc=sample.getContext('2d',{willReadFrequently:true});
- const scale=Math.max(240/img.naturalWidth,360/img.naturalHeight),sw=img.naturalWidth*scale,sh=img.naturalHeight*scale;
- sc.fillStyle='#fff';sc.fillRect(0,0,240,360);sc.drawImage(img,(240-sw)/2,(360-sh)/2,sw,sh);
- const pixels=sc.getImageData(0,0,240,360).data;
- const displayH=Math.min(H*.72,680),displayW=displayH*(img.naturalWidth/img.naturalHeight),dw=Math.min(displayW,W*.92),dh=dw/(img.naturalWidth/img.naturalHeight),ox=(W-dw)/2,oy=(H-dh)/2;
- items=[];
- for(let y=3;y<357;y+=7)for(let x=2;x<238;x+=7){
-   const k=(y*240+x)*4,lum=(pixels[k]*.299+pixels[k+1]*.587+pixels[k+2]*.114)/255;
-   if(lum<.93){
-     const dark=1-lum;
-     items.push({x:ox+x/240*dw,y:oy+y/360*dh,word:phrases[Math.floor(Math.random()*phrases.length)],delay:Math.random()*4200,a:Math.min(1,.38+dark*.9),size:Math.max(5,Math.min(8,W/48))});
-   }
+ if(!img.naturalWidth){retry.style.display='block';return}
+ size();
+ const sw=220,sh=340,off=document.createElement('canvas');off.width=sw;off.height=sh;
+ const ox=off.getContext('2d',{willReadFrequently:true});
+ const scale=Math.min(sw/img.naturalWidth,sh/img.naturalHeight),dw=img.naturalWidth*scale,dh=img.naturalHeight*scale;
+ ox.fillStyle='#fff';ox.fillRect(0,0,sw,sh);ox.drawImage(img,(sw-dw)/2,(sh-dh)/2,dw,dh);
+ const data=ox.getImageData(0,0,sw,sh).data;
+ const dispH=Math.min(H*.68,650),dispW=dispH*img.naturalWidth/img.naturalHeight,fitW=Math.min(dispW,W*.9),fitH=fitW*img.naturalHeight/img.naturalWidth,left=(W-fitW)/2,top=(H-fitH)/2;
+ particles=[];
+ for(let y=2;y<sh-2;y+=5)for(let x=2;x<sw-2;x+=5){
+  const k=(y*sw+x)*4,lum=(data[k]*.299+data[k+1]*.587+data[k+2]*.114)/255;
+  if(lum<.96){
+   const darkness=1-lum;
+   particles.push({x:left+x/sw*fitW,y:top+y/sh*fitH,word:words[Math.floor(Math.random()*words.length)],delay:(y/sh)*4200+Math.random()*500,alpha:Math.min(1,.3+darkness*1.1),font:Math.max(5,Math.min(8,W/46))});
+  }
  }
- items.sort((a,b)=>a.delay-b.delay);
- start=performance.now();status.style.display='none';img.style.opacity='.24';sig.style.opacity='0';
- cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);
+ particles.sort((a,b)=>a.delay-b.delay);
+ img.style.opacity='.2';start=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);
 }
-function draw(now){
- const t=now-start;ctx.clearRect(0,0,W,H);
- ctx.textAlign='center';ctx.textBaseline='middle';
- for(const p of items){
-   const progress=Math.max(0,Math.min(1,(t-p.delay)/900));if(!progress)continue;
-   ctx.globalAlpha=p.a*progress;ctx.font=p.size+'px Georgia,serif';ctx.fillStyle='#f2d5a7';ctx.shadowColor='#d49a58';ctx.shadowBlur=3;
-   ctx.fillText(p.word,p.x,p.y);
- }
+function frame(now){
+ const t=now-start;ctx.clearRect(0,0,W,H);ctx.textAlign='center';ctx.textBaseline='middle';
+ for(const p of particles){const q=Math.max(0,Math.min(1,(t-p.delay)/550));if(q<=0)continue;ctx.globalAlpha=p.alpha*q;ctx.font=p.font+'px Georgia,serif';ctx.fillStyle='#f4d9ad';ctx.shadowColor='#d69b5b';ctx.shadowBlur=4;ctx.fillText(p.word,p.x,p.y)}
  ctx.globalAlpha=1;ctx.shadowBlur=0;
- if(t<6000)raf=requestAnimationFrame(draw);else sig.style.opacity='1';
+ if(t<8000)raf=requestAnimationFrame(frame);else retry.style.display='block';
 }
-img.onload=()=>{build()};
-img.onerror=()=>{status.textContent='Photo did not load — check assets/sanskriti-photo.jpg'};
-window.addEventListener('resize',()=>{if(img.complete&&img.naturalWidth)build()});
-setTimeout(()=>{if(!img.complete||!img.naturalWidth)status.textContent='Loading portrait…'},1800);
+function startWhenReady(){if(img.complete&&img.naturalWidth>0)build();else{img.addEventListener('load',build,{once:true});img.addEventListener('error',()=>{retry.style.display='block';},{once:true});}}
+window.addEventListener('resize',()=>{if(img.naturalWidth)build()});
+startWhenReady();
 })();
-</script>
-</body>
-</html>
+</script></body></html>
