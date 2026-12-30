@@ -1,69 +1,77 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090604"><title>For Sanskriti</title>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090604"><title>For Sanskriti ♡</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090604;color:#f4d6a0}body{font-family:Georgia,serif}.scene{position:relative;width:100%;height:100dvh;min-height:500px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#382314 0%,#170e08 50%,#070504 100%)}canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}.intro{position:absolute;z-index:3;top:12%;width:100%;text-align:center;font-size:clamp(27px,7vw,48px);letter-spacing:.16em;color:#ffe2b2;text-shadow:0 0 10px #e2a45c,0 0 28px #a8662e;opacity:0;animation:intro 3.1s ease both;pointer-events:none}.caption{position:absolute;z-index:3;bottom:7%;width:100%;text-align:center;font-size:clamp(11px,2.8vw,15px);letter-spacing:.18em;color:#e8c79b;text-shadow:0 0 9px #bd8146;opacity:0;transition:opacity .7s}.foot{position:absolute;z-index:3;bottom:2.5%;width:100%;text-align:center;font:9px Arial,sans-serif;letter-spacing:.24em;color:#a98a69}@keyframes intro{0%{opacity:0;transform:translateY(12px)}22%,72%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-8px)}}.loading{position:absolute;inset:0;display:grid;place-items:center;color:#d8b88e;font:12px Arial;letter-spacing:.2em;z-index:2}
-</style></head><body><main class="scene"><div class="loading" id="loading">A LITTLE LOVE, IN EVERY LANGUAGE…</div><canvas id="art"></canvas><div class="intro">I LOVE YOU</div><div class="caption" id="caption">UNTIL EVERY WORD BECOMES YOU</div><div class="foot">60 LANGUAGES · ONE FEELING</div></main>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090604;color:#f3d7a4}
+body{font-family:Georgia,'Times New Roman',serif}
+.scene{position:relative;width:100%;height:100dvh;min-height:520px;overflow:hidden;background:radial-gradient(ellipse at 50% 43%,#2a1a10 0%,#120b07 52%,#060403 100%)}
+#art{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.top{position:absolute;z-index:3;top:8%;left:0;width:100%;padding:0 20px;text-align:center;font-style:italic;font-size:clamp(17px,4.5vw,25px);color:#d8c0a0;letter-spacing:.025em;opacity:0;animation:show 2.7s 0s both}
+.big{position:absolute;z-index:3;top:21%;left:0;width:100%;text-align:center;font-weight:bold;font-size:clamp(35px,10vw,58px);color:#fff0c9;text-shadow:0 0 8px #f6d49a,0 0 24px #bd7b35,0 0 45px #9d5c25;opacity:0;animation:glow 3s 1.7s both}
+.caption{position:absolute;z-index:3;bottom:8%;width:100%;padding:0 18px;text-align:center;font:12px/1.6 Arial,sans-serif;letter-spacing:.09em;color:#e2c9a5;opacity:0;animation:show 2s 4.2s both}
+.signature{position:absolute;z-index:3;bottom:3%;width:100%;text-align:center;font:10px Arial,sans-serif;letter-spacing:.35em;color:#aa8a65;opacity:0;transition:opacity 1.4s}
+#status{position:absolute;z-index:4;top:50%;width:100%;text-align:center;color:#e8c99a;font:13px Arial,sans-serif;letter-spacing:.12em}
+@keyframes show{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes glow{0%{opacity:0;transform:scale(.82);filter:blur(8px)}35%,85%{opacity:1;transform:scale(1);filter:blur(0)}100%{opacity:0;transform:scale(1.08)}}
+@media(max-height:650px){.top{top:4%}.big{top:15%}.caption{bottom:5%}}
+</style>
+</head>
+<body>
+<main class="scene">
+<canvas id="art"></canvas>
+<div class="top">before 2026 ends,<br>he sent me this</div>
+<div class="big">I LOVE YOU</div>
+<div id="status">a little love, in every language…</div>
+<div class="caption">he wrote “I love you” in 60 languages<br>and it turned into me</div>
+<div class="signature" id="signature">S A N S K R I T I</div>
+</main>
 <script>
+(()=> {
 const phrases=[
-'I LOVE YOU','TE AMO','JE T’AIME','TI AMO','ICH LIEBE DICH','EU TE AMO','愛してる','사랑해','我爱你','Я ТЕБЯ ЛЮБЛЮ','أحبك','دوستت دارم','मैं तुमसे प्यार करता हूँ','माझं तुझ्यावर प्रेम आहे','আমি তোমাকে ভালোবাসি','ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ','હું તને પ્રેમ કરું છું','நான் உன்னை காதலிக்கிறேன்','నేను నిన్ను ప్రేమిస్తున్నాను','ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ','ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു','میں تم سے محبت کرتا ہوں','म तिमीलाई माया गर्छु','SENI SEVIYORUM','Σ’ ΑΓΑΠΩ','NAKUPENDA','MAHAL KITA','AKU CINTA KAMU','TE QUIERO','IK HOU VAN JOU','JAG ÄLSKAR DIG','RAKASTAN SINUA','SZERETLEK','MILUJI TĚ','VOLIM TE','TÁ GRÁ AGAM DUIT','ฉันรักคุณ','ANH YÊU EM','KOCHAM CIĘ','OBICHAM TEBE','SARANGHAE','LUBIM TA','T’ADORO','TE IUBESC','AŠ TAVE MYLIU','MOHABAT KARTA HOON','YA LYUBLYU TEBYA','ANA BEHEBEK','ES TEVI MĪLU','MĚLÍM TĚ'
+'I love you','मैं तुमसे प्यार करता हूँ','Te amo','Je t’aime','Ti amo','Ich liebe dich','Eu te amo','Ik hou van jou','Σ’ αγαπώ','Я тебя люблю',
+'Seni seviyorum','أحبك','دوستت دارم','माझं तुझ्यावर प्रेम आहे','আমি তোমাকে ভালোবাসি','ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ','હું તને પ્રેમ કરું છું','நான் உன்னை காதலிக்கிறேன்','నేను నిన్ను ప్రేమిస్తున్నాను','ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ',
+'ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു','میں تم سے محبت کرتا ہوں','म तिमीलाई माया गर्छु','愛してる','사랑해','我爱你','ฉันรักคุณ','Anh yêu em','Aku cinta kamu','Mahal kita',
+'Nakupenda','Tá grá agam duit','Jag älskar dig','Jeg elsker deg','Jeg elsker dig','Rakastan sinua','Te iubesc','Miluji tě','Szeretlek','Волим те',
+'Kocham cię','Aš tave myliu','Të dua','Ես քեզ սիրում եմ','მიყვარხარ','Ek het jou lief','Ngiyakuthanda','Ninakupenda','Aloha wau iā ʻoe','Mi amas vin',
+'Volim te','Obicham te','Te quiero','愛してるよ','我喜欢你','Saya cinta padamu','Mahal na mahal kita','ผมรักคุณ','Anh thương em','I love you'
 ];
-const canvas=document.getElementById('art'),ctx=canvas.getContext('2d'),caption=document.getElementById('caption'),loading=document.getElementById('loading');
-let W=0,H=0,dpr=1,mask=null,tiles=[],start=0,raf=0,phase='intro';
-function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);}
-function phrase(){return phrases[Math.floor(Math.random()*phrases.length)];}
-function prepare(img){
- size();
- const off=document.createElement('canvas'),o=off.getContext('2d');off.width=320;off.height=480;
- const scale=Math.min(320/img.width,480/img.height),iw=img.width*scale,ih=img.height*scale;
- o.fillStyle='#000';o.fillRect(0,0,320,480);o.drawImage(img,(320-iw)/2,(480-ih)/2,iw,ih);
- const data=o.getImageData(0,0,320,480).data;
- // Keep the person and hair; remove the very bright plain wall around her.
- mask=new Uint8Array(320*480);
- for(let y=0;y<480;y++)for(let x=0;x<320;x++){
-  const k=(y*320+x)*4,L=(data[k]*.299+data[k+1]*.587+data[k+2]*.114)/255;
-  const skinOrDetail=L<.88;
-  mask[y*320+x]=skinOrDetail?Math.round((.35+(1-L)*.65)*255):0;
- }
- tiles=[];
- for(let y=0;y<480;y+=5)for(let x=0;x<320;x+=5){
-  const m=mask[y*320+x];if(m>0)tiles.push({x,y,a:m/255,word:phrase(),delay:Math.random()*1700,fs:4.2+Math.random()*1.7});
- }
- loading.style.display='none';start=performance.now();phase='cloud';cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);
-}
-function draw(t){
- const e=t-start;ctx.clearRect(0,0,W,H);
- if(phase==='cloud'){
-  // A moving field of multilingual love words gathers before the portrait appears.
-  ctx.textAlign='center';ctx.textBaseline='middle';
-  const count=Math.min(180,Math.floor(e/8));
-  for(let i=0;i<count;i++){
-   const x=(i*97%Math.max(1,W)),y=(i*173%Math.max(1,H));
-   ctx.globalAlpha=.08+(i%5)*.025;ctx.fillStyle='#e7bd86';ctx.font=(8+i%7)+'px Georgia';ctx.fillText(phrases[i%phrases.length],x,y);
+const canvas=document.getElementById('art'),ctx=canvas.getContext('2d'),status=document.getElementById('status'),signature=document.getElementById('signature');
+const photo=new Image();photo.crossOrigin='anonymous';photo.src='assets/sanskriti-photo.jpg';
+let W=0,H=0,dpr=1,tiles=[],start=0,raf=0,ready=false;
+function size(){dpr=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);}
+function build(){
+ size();const portraitW=Math.min(W*.88,430),portraitH=Math.min(H*.66,650),ratio=photo.width/photo.height;
+ let dw=portraitW,dh=dw/ratio;if(dh>portraitH){dh=portraitH;dw=dh*ratio}
+ const ox=(W-dw)/2,oy=(H-dh)/2+8;
+ const sample=document.createElement('canvas');sample.width=280;sample.height=420;
+ const s=sample.getContext('2d',{willReadFrequently:true});s.fillStyle='#fff';s.fillRect(0,0,280,420);
+ const scale=Math.max(280/photo.width,420/photo.height),sw=photo.width*scale,sh=photo.height*scale;
+ s.drawImage(photo,(280-sw)/2,(420-sh)/2,sw,sh);
+ const data=s.getImageData(0,0,280,420).data;tiles=[];
+ const stepX=27,stepY=8;
+ for(let y=2;y<418;y+=stepY)for(let x=1;x<279;x+=stepX){
+  let sum=0,count=0;
+  for(let yy=y;yy<Math.min(y+stepY,420);yy+=2)for(let xx=x;xx<Math.min(x+stepX,280);xx+=3){let k=(yy*280+xx)*4;sum+=(data[k]*.299+data[k+1]*.587+data[k+2]*.114)/255;count++}
+  const lum=sum/Math.max(1,count);
+  if(lum<.88){
+   const darkness=1-lum,idx=Math.floor(Math.random()*phrases.length);
+   tiles.push({x:ox+(x/280)*dw,y:oy+(y/420)*dh,word:phrases[idx],delay:Math.random()*2600,alpha:Math.min(.98,.25+darkness*1.15),font:Math.max(5.2,Math.min(7.2,dw/55))});
   }
-  ctx.globalAlpha=1;
-  if(e>2100){phase='portrait';start=t;}
- }else{
-  const reveal=Math.min(1,e/4200);
-  const boxW=Math.min(W*.88,430),boxH=Math.min(H*.72,650),left=(W-boxW)/2,top=(H-boxH)/2;
-  // Word mosaic is the portrait itself: every visible mark is a love message.
-  ctx.textAlign='center';ctx.textBaseline='middle';
-  for(const p of tiles){
-   const progress=(p.y/480)*.38+(p.x/320)*.12;
-   const a=Math.max(0,Math.min(1,(reveal-progress)*3.8));
-   if(a<=0)continue;
-   const x=left+(p.x/320)*boxW,y=top+(p.y/480)*boxH;
-   ctx.globalAlpha=p.a*a*.92;ctx.fillStyle='#f2d3a1';ctx.shadowColor='#d99a57';ctx.shadowBlur=2;
-   ctx.font=p.fs+'px Georgia';ctx.fillText(p.word,x,y);
-  }
-  ctx.globalAlpha=1;ctx.shadowBlur=0;
-  if(e>4300){caption.style.opacity=1;}
-  // Slow camera-like push-in across the completed text portrait.
-  if(e>6000){const zoom=1+Math.min(.13,(e-6000)/22000);canvas.style.transform='scale('+zoom+')';}
-  if(e>12000){caption.textContent=phrases[Math.floor((e-12000)/1400)%phrases.length];}
  }
- raf=requestAnimationFrame(draw);
+ start=performance.now();ready=true;status.style.display='none';cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);
 }
-const img=new Image();img.onload=()=>prepare(img);img.onerror=()=>{loading.textContent='Could not load the portrait. Please refresh.';};img.src='https://raw.githubusercontent.com/dheerajlukkad830-cyber/sanskriti/main/assets/sanskriti-photo.jpg?v=7';
-addEventListener('resize',()=>{if(mask){const im=new Image();im.onload=()=>prepare(im);im.src=img.src;}else size();});
-size();
-</script></main></body></html>
+function draw(now){
+ const t=now-start;ctx.clearRect(0,0,W,H);ctx.textAlign='left';ctx.textBaseline='middle';
+ for(const p of tiles){const a=Math.max(0,Math.min(1,(t-p.delay)/850));if(!a)continue;
+  ctx.globalAlpha=p.alpha*a;ctx.font=p.font+'px Georgia,serif';ctx.fillStyle='#f2d09b';ctx.shadowColor='#c78a4b';ctx.shadowBlur=2.5;ctx.fillText(p.word,p.x,p.y);
+ }
+ ctx.globalAlpha=1;ctx.shadowBlur=0;
+ if(t<3900)raf=requestAnimationFrame(draw);else signature.style.opacity=1;
+}
+photo.onload=()=>{build();};photo.onerror=()=>{status.textContent='Could not load the portrait — check assets/sanskriti-photo.jpg';};
+window.addEventListener('resize',()=>{if(ready)build();});
+})();
+</script>
+</body></html>
