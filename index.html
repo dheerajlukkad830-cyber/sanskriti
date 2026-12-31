@@ -34,7 +34,16 @@ label,select,#own,#end,.row:first-of-type .pick,#pic{display:none}
 <select id="tone"><option value="ivory">Warm ivory</option><option value="full">Full colour</option></select>
 <div class="row"><button id="play" disabled>Replay</button><button id="pic" disabled>Save photo</button><button id="vid" disabled>Save video</button></div>
 </main>
+<audio id="bgMusic" src="assets/Kate_Nahin_Kat_Te.mp3" autoplay loop preload="auto"></audio>
 <script>
+const bgMusic = document.getElementById('bgMusic');
+bgMusic.volume = 0.65;
+const startBackgroundMusic = () => {
+  bgMusic.play().catch(() => {});
+};
+startBackgroundMusic();
+document.addEventListener('pointerdown', startBackgroundMusic, { once: true });
+document.addEventListener('touchstart', startBackgroundMusic, { once: true, passive: true });
 const LOVE=`English|I love you
 Hindi|मैं तुमसे प्यार करता हूँ
 Urdu|مجھے تم سے محبت ہے
